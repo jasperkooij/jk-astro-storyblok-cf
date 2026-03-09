@@ -16,6 +16,16 @@ export default defineConfig({
     }
   },
 
-  adapter: cloudflare(),
+  adapter: cloudflare({
+    routes: {
+      extend: {
+        exclude: [
+          { pattern: '/sitemap-index.xml' },
+          { pattern: '/sitemap-0.xml' },
+          { pattern: '/llms.txt' },
+        ]
+      }
+    }
+  }),
   integrations: [svelte(), sitemap()]
 });
