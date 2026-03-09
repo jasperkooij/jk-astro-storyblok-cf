@@ -27,7 +27,6 @@ const ogImageURL = new URL(image, Astro.site);
 		<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 		<link rel="manifest" href="/manifest.json" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
-		<meta name="generator" content={Astro.generator} />
 		<title>{title}</title>
 		<meta name="description" content={description} />
 
@@ -37,46 +36,48 @@ const ogImageURL = new URL(image, Astro.site);
 
 		<!-- Open Graph -->
 		<meta property="og:type" content="website" />
+		<meta property="og:site_name" content="Jasper Kooij" />
+		<meta property="og:locale" content="en_US" />
 		<meta property="og:url" content={canonicalURL} />
 		<meta property="og:title" content={title} />
 		<meta property="og:description" content={description} />
 		<meta property="og:image" content={ogImageURL} />
 		<meta property="og:image:width" content="1200" />
 		<meta property="og:image:height" content="630" />
+		<meta property="og:image:alt" content="Jasper Kooij - Full Stack Developer" />
 
-		<!-- Twitter Card -->
+		<!-- Twitter / X Card -->
 		<meta name="twitter:card" content="summary_large_image" />
-		<meta name="twitter:url" content={canonicalURL} />
 		<meta name="twitter:title" content={title} />
 		<meta name="twitter:description" content={description} />
 		<meta name="twitter:image" content={ogImageURL} />
+		<meta name="twitter:image:alt" content="Jasper Kooij - Full Stack Developer" />
 		<meta name="twitter:creator" content="@jasperkooij" />
 
 		<script is:inline type="application/ld+json" set:html={JSON.stringify({
 			"@context": "https://schema.org",
 			"@type": "Person",
+			"name": "Jasper Kooij",
+			"description": "Full-stack developer and technical team leader with over 25 years of experience, specialising in travel, hospitality, and tourism clients.",
+			"jobTitle": "Director of Web Development",
+			"image": "https://cdn.builder.io/api/v1/image/assets%2F06e23a278b8341c7a916ce880385fb89%2F7edac098d9ab4d7a916c474e8908cb21",
+			"email": "jasperkooij@gmail.com",
+			"telephone": "+1.608.469.7003",
 			"address": {
 				"@type": "PostalAddress",
-				"addressLocality": "Sun Prairie",
+				"addressLocality": "Madison",
 				"addressRegion": "WI",
-				"postalCode": "53590",
-				"streetAddress": "3467 Swansee Ridge"
+				"addressCountry": "US"
 			},
-			"email": "jasperkooij@gmail.com",
-			"image": "https://cdn.builder.io/api/v1/image/assets%2F06e23a278b8341c7a916ce880385fb89%2F7edac098d9ab4d7a916c474e8908cb21",
-			"jobTitle": "Director of Web Development",
-			"name": "Jasper Kooij",
-			"telephone": "+1.608.469.7003",
 			"worksFor": {
 				"@type": "Organization",
 				"name": "Blend Marketing"
 			},
-			"url": "https://jasperkooij.com",
+			"url": "https://jasperkooij.com/",
 			"sameAs": [
 				"https://www.linkedin.com/in/jasperkooij/",
 				"https://bsky.app/profile/jasperkooij.com",
 				"https://twitter.com/jasperkooij",
-				"https://discordapp.com/users/jasperkooij",
 				"https://github.com/jasperkooij"
 			]
 		})} />
