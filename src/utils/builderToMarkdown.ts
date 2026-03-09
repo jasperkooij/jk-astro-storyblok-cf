@@ -2,19 +2,20 @@ import TurndownService from 'turndown';
 import { parseHTML } from 'linkedom';
 import type { BuilderBlock, BuilderContent } from './builderContent';
 
-// Polyfill DOM globals for Turndown in Cloudflare Workers (no native document/DOMParser)
-if (typeof document === 'undefined') {
-  const { document: doc, DOMParser: DP } = parseHTML('<html><body></body></html>');
-  (globalThis as any).document = doc;
-  (globalThis as any).DOMParser = DP;
-}
-
 const turndownService = new TurndownService({
   headingStyle: 'atx',
   codeBlockStyle: 'fenced',
   emDelimiter: '*',
   strongDelimiter: '**',
 });
+
+// Parse HTML via linkedom and pass the DOM node to Turndown directly,
+// avoiding any DOMParser dependency (not available in Cloudflare Workers).
+function htmlToMarkdown(html: string): string {
+  const { document } = parseHTML(`<html><body>${html}</body></html>`);
+  const body = document.querySelector('body');
+  return turndownService.turndown(body as any);
+}
 
 function processBlock(block: BuilderBlock): string {
   if (!block) return '';
@@ -24,7 +25,7 @@ function processBlock(block: BuilderBlock): string {
   if (componentName === 'Text' || block['@type'] === '@builder.io/sdk:Element') {
     const text = block.component?.options?.text || '';
     if (text) {
-      return turndownService.turndown(text) + '\n\n';
+      return htmlToMarkdown(text) + '\n\n';
     }
   }
 
