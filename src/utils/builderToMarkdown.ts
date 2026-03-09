@@ -1,5 +1,13 @@
 import TurndownService from 'turndown';
+import { parseHTML } from 'linkedom';
 import type { BuilderBlock, BuilderContent } from './builderContent';
+
+// Polyfill DOM globals for Turndown in Cloudflare Workers (no native document/DOMParser)
+if (typeof document === 'undefined') {
+  const { document: doc, DOMParser: DP } = parseHTML('<html><body></body></html>');
+  (globalThis as any).document = doc;
+  (globalThis as any).DOMParser = DP;
+}
 
 const turndownService = new TurndownService({
   headingStyle: 'atx',
