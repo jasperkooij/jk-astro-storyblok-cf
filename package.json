@@ -23,11 +23,13 @@
     "astro": "^6.0.0-beta.1",
     "daisyui": "^5.5.14",
     "svelte": "^5.47.1",
+    "turndown": "^7.2.2",
     "typescript": "^5.9.3"
   },
   "devDependencies": {
     "@cloudflare/workers-types": "^4.20260120.0",
     "@tailwindcss/vite": "^4.1.18",
+    "@types/turndown": "^5.0.6",
     "prettier": "^3.8.0",
     "prettier-plugin-astro": "^0.14.1",
     "prettier-plugin-tailwindcss": "^0.7.2",

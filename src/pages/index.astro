@@ -7,23 +7,14 @@ import Footer from '../components/Footer.astro';
 import ContactForm from '../components/ContactForm.astro';
 import BuilderContentHybrid from '../components/BuilderContentHybrid.svelte';
 import FAQSchema from '../components/FAQSchema.astro';
+import { fetchBuilderContent } from '../utils/builderContent';
 
 const apiKey = import.meta.env.PUBLIC_BUILDER_API_KEY;
 const title = 'Jasper Kooij - Full Stack Developer';
 const description = 'Full-stack developer and technical team leader with over 25 years at the forefront of web innovation.';
 
-// Fetch Builder.io content server-side to avoid CLS
-let builderContent = null;
-try {
-	const url = `https://cdn.builder.io/api/v2/content/page?apiKey=${apiKey}&url=/`;
-	const response = await fetch(url);
-	if (response.ok) {
-		const data = await response.json();
-		builderContent = data.results?.[0];
-	}
-} catch (error) {
-	console.error('Error fetching Builder.io content:', error);
-}
+const kv = (Astro.locals as any).runtime?.env?.BUILDER_CACHE;
+const builderContent = await fetchBuilderContent(apiKey, '/', kv);
 ---
 
 <BaseLayout title={title} description={description}>

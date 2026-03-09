@@ -6,5 +6,12 @@
 	"compatibility_flags": ["nodejs_compat"],
 	"observability": {
 		"enabled": true
-	}
+	},
+	"kv_namespaces": [
+		{
+			"binding": "BUILDER_CACHE",
+			"id": "030dfb5b5fa34413978ed743250e7c36",
+			"preview_id": "07457f4720f34d899ed0a1cbf1790d3f"
+		}
+	]
 }
